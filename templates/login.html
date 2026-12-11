@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Login — Career GPS{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="cg-card">
+      <h4 class="mb-3">Log in</h4>
+      <form method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" name="email" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-control" name="password" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Login</button>
+      </form>
+      <p class="text-center mt-3 mb-1">No account? <a href="{{ url_for('web.register') }}">Register</a></p>
+      {% if config.DEMO_ENABLED %}<form class="text-center" method="post" action="{{ url_for('web.demo_login') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-link p-0">Or try the demo account →</button>
+        </form>{% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
