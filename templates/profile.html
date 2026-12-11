@@ -10,36 +10,55 @@
   <span class="step">Readiness</span>
 </div>
 
-<div class="row justify-content-center">
-  <div class="col-md-7">
-    <div class="cg-card">
-      <h4 class="mb-1">Candidate Profile</h4>
-      <p class="text-muted">Name and email come from your account. Add your education, skills and experience below.</p>
-      <div class="mb-3">
-        <label class="form-label">Name</label>
-        <input class="form-control" value="{{ user.name }}" disabled>
+<div class="profile-layout row g-4 align-items-stretch">
+  <div class="col-lg-4">
+    <aside class="profile-visual cg-card" aria-label="Profile setup introduction">
+      <div class="profile-visual-art" aria-hidden="true">
+        <span class="profile-orbit profile-orbit-one"></span>
+        <span class="profile-orbit profile-orbit-two"></span>
+        <span class="profile-orbit-dot"></span>
+        <span class="profile-avatar">{{ user.name[:1]|upper }}</span>
       </div>
-      <div class="mb-3">
-        <label class="form-label">Email</label>
-        <input class="form-control" value="{{ user.email }}" disabled>
+      <span class="profile-kicker">YOUR STARTING POINT</span>
+      <h2>Make your next step personal.</h2>
+      <p class="text-muted">A few details help Career GPS shape recommendations around your experience and goals.</p>
+      <div class="profile-next-step"><span class="profile-step-number">01</span><span><strong>Profile details</strong><small>Up next: add your résumé</small></span></div>
+    </aside>
+  </div>
+  <div class="col-lg-8">
+    <section class="cg-card profile-form-card">
+      <div class="profile-form-heading">
+        <span class="profile-kicker">CANDIDATE PROFILE</span>
+        <h1 class="mb-1">Tell us about yourself</h1>
+        <p class="text-muted">Name and email come from your account. You can update your education, skills, and experience here.</p>
+      </div>
+      <div class="row g-3 mb-4 profile-account-fields">
+        <div class="col-md-6">
+          <label class="form-label" for="account-name">Name</label>
+          <input id="account-name" class="form-control" value="{{ user.name }}" disabled>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="account-email">Email</label>
+          <input id="account-email" class="form-control" value="{{ user.email }}" disabled>
+        </div>
       </div>
       <form method="POST">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <div class="mb-3">
-          <label class="form-label">Education</label>
-          <input type="text" class="form-control" name="education" value="{{ profile.education or '' }}" placeholder="e.g. MCA, Final Year">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="mb-3 profile-field">
+          <label class="form-label" for="education">Education</label>
+          <input id="education" type="text" class="form-control" name="education" value="{{ profile.education or '' }}" placeholder="e.g. MCA, Final Year">
         </div>
-        <div class="mb-3">
-          <label class="form-label">Skills <span class="text-muted">(comma-separated)</span></label>
-          <input type="text" class="form-control" name="skills" value="{{ profile.skills or '' }}" placeholder="e.g. JavaScript, HTML, CSS">
+        <div class="mb-3 profile-field">
+          <label class="form-label" for="skills">Skills <span class="text-muted">(comma-separated)</span></label>
+          <input id="skills" type="text" class="form-control" name="skills" value="{{ profile.skills or '' }}" placeholder="e.g. JavaScript, HTML, CSS">
         </div>
-        <div class="mb-3">
-          <label class="form-label">Experience</label>
-          <textarea class="form-control" name="experience" rows="3" placeholder="Internships, academic projects, etc.">{{ profile.experience or '' }}</textarea>
+        <div class="mb-4 profile-field">
+          <label class="form-label" for="experience">Experience</label>
+          <textarea id="experience" class="form-control" name="experience" rows="3" placeholder="Internships, academic projects, etc.">{{ profile.experience or '' }}</textarea>
         </div>
-        <button type="submit" class="btn btn-primary">Save &amp; Continue to Resume Upload</button>
+        <button type="submit" class="btn btn-primary profile-submit">Save &amp; Continue to Resume Upload <span aria-hidden="true">→</span></button>
       </form>
-    </div>
+    </section>
   </div>
 </div>
 {% endblock %}
